@@ -1,24 +1,33 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import pytest
 import pytest_asyncio
-from core.models.user import User
-from core.tasks.moderation_rules.get_moderation_rules import GetModerationRules
+from core.models.moderation_rule import ModerationRule
+from core.taskiq.task_messages import TaskResponseMessages
+from sqlalchemy import select
 
 from tests.testing_core.schemas.rules import RulesValidationSchema
 
+if TYPE_CHECKING:
+    from core.models.user import User
+    from sqlalchemy.ext.asyncio import AsyncSession
+
 
 @pytest_asyncio.fixture(scope="class", loop_scope="class")
-async def class_rules_db_presence_check(class_db_user: User):
+async def class_rules_db_presence_check(class_db_user: User, class_session: AsyncSession):
 
     yield
 
-    get_task_response = await GetModerationRules(class_db_user.id)
-    print(get_task_response.content)
+    query = select(ModerationRule).where(ModerationRule.user_id == class_db_user.id)
+    sqla_result = await class_session.execute(query)
+    moderation_rules = sqla_result.scalar_one_or_none()
 
-    if not get_task_response.successful:
-        pytest.fail("Rules get task finished with exception")
+    if moderation_rules is None:
+        pytest.fail(TaskResponseMessages.RULES_NOT_FOUND.value)
 
-    content = get_task_response.content
     RulesValidationSchema(
-        rules=content["rules"],
-        rules_numbered=content["rules_numbered"],
+        rules=moderation_rules.rules,
+        rules_numbered=moderation_rules.rules_numbered,
     )
