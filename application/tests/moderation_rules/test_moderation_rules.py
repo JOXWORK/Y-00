@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 import pytest
 from negative_test import NegativeModerationRulesTest
 from tests.testing_core.schemas.rules import RulesModel, RulesValidationSchema
-from tests.testing_core.unit_helpers.rules.get_db import get_db_rules
 from tests.testing_core.unit_helpers.validation.task_response import task_response_validate
 
 if TYPE_CHECKING:
@@ -22,7 +21,7 @@ class TestModerationRules(NegativeModerationRulesTest):
         rules_model: RulesModel,
         url_rules,
         class_db_user: User,
-        class_db_delete_rules,
+        class_rules_db_presence_check_with_delete,
     ):
         response = await class_httpx_client.post(
             url=url_rules.create,
@@ -36,18 +35,16 @@ class TestModerationRules(NegativeModerationRulesTest):
             class_db_auth_header,
             class_httpx_client,
             response_content=response.content,
-            validation_model=None,  #! рассмотреть возможность применения владиционной схемы правил для провреки корректности полученных правил
+            validation_model=None,
         )
 
-        await get_db_rules(class_db_user.id)
-
-    @pytest.mark.delete_rules(True)
     async def test_get_rules(
         self,
         class_db_auth_header: dict,
         class_httpx_client: AsyncClient,
         url_rules,
         class_db_rules: dict,
+        class_rules_db_presence_check_with_delete,
     ):
         response = await class_httpx_client.post(
             url=url_rules.get,
@@ -62,8 +59,6 @@ class TestModerationRules(NegativeModerationRulesTest):
             response_content=response.content,
             validation_model=RulesValidationSchema,
         )
-
-        #! написать additional check на наличие в бд записи с правилами
 
     async def test_delete_rules(
         self,
