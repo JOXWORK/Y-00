@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 import pytest
 import pytest_asyncio
 from core.models.moderation_rule import ModerationRule
-from core.taskiq.task_messages import TaskResponseMessages
 from sqlalchemy import select
 
 from tests.testing_core.schemas.rules import RulesValidationSchema
@@ -13,6 +12,8 @@ from tests.testing_core.schemas.rules import RulesValidationSchema
 if TYPE_CHECKING:
     from core.models.user import User
     from sqlalchemy.ext.asyncio import AsyncSession
+
+_RULES_NOT_FOUND = "Rules not found"
 
 
 @pytest_asyncio.fixture(scope="function", loop_scope="class")
@@ -31,7 +32,7 @@ async def class_rules_db_presence_check(
     moderation_rules = sqla_result.scalar_one_or_none()
 
     if moderation_rules is None:
-        pytest.fail(TaskResponseMessages.RULES_NOT_FOUND.value)
+        pytest.fail(_RULES_NOT_FOUND)
 
     if not disable_validation:
         RulesValidationSchema(
@@ -57,7 +58,7 @@ async def class_rules_db_presence_check_with_delete(
     moderation_rules = sqla_result.scalar_one_or_none()
 
     if moderation_rules is None:
-        pytest.fail(TaskResponseMessages.RULES_NOT_FOUND.value)
+        pytest.fail(_RULES_NOT_FOUND)
 
     if not disable_validation:
         RulesValidationSchema(
