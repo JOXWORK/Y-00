@@ -7,6 +7,7 @@ paths = [
     "urls.rules",
     "rules.create",
     "rules.delete",
+    "rules.db_presence",
     "dispose_engine.dispose",
 ]
 
