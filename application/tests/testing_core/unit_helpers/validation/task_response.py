@@ -45,7 +45,7 @@ async def task_response_validate(
             if task_content is not None:
                 pytest.fail(f"Validation model is None, but task response content does not: {task_content}")
 
-            return
+            return None
 
         try:
             return validation_model.model_validate(task_content)
