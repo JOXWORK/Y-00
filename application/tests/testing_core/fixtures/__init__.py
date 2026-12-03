@@ -8,6 +8,7 @@ paths = [
     "rules.create",
     "rules.delete",
     "rules.db_presence",
+    "rules.db_absence",
     "dispose_engine.dispose",
 ]
 
