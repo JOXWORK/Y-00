@@ -2,17 +2,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from typing import AsyncGenerator
+from core.models.moderation_rule import ModerationRule
 
+if TYPE_CHECKING:
     from core.models.user import User
-    from core.schemas.task_response import TaskResponseSchema
+    from sqlalchemy.ext.asyncio import AsyncSession
 
 
 import pytest
 import pytest_asyncio
-from core.tasks.moderation_rules.delete_moderation_rules import DeleteModerationRules
-from core.tasks.moderation_rules.set_moderation_rules import SetModerationRules
+from sqlalchemy import select
 
 from tests.testing_core.schemas.rules import RulesModel
 
@@ -42,19 +41,31 @@ async def class_db_rules(
     request,
     class_db_user: User,
     rules_model: RulesModel,
-) -> AsyncGenerator[TaskResponseSchema]:
+    class_session: AsyncSession,
+):
     delete_marker = request.node.get_closest_marker("delete_rules")
     user_id = class_db_user.id
 
-    create_task_response = await SetModerationRules(
-        user_id=user_id,
-        rules=rules_model.rules,
-        rules_numbered=rules_model.rules_numbered,
-    )
-    assert create_task_response.successful
+    query = select(ModerationRule).where(ModerationRule.user_id == user_id)
+    sqla_result = await class_session.execute(query)
+    moderation_rule = sqla_result.scalar_one_or_none()
 
-    yield create_task_response.content
+    if moderation_rule:
+        moderation_rule.rules = rules_model.rules
+        moderation_rule.rules_numbered = rules_model.rules_numbered
+    else:
+        moderation_rule = ModerationRule(
+            user_id=user_id,
+            rules=rules_model.rules,
+            rules_numbered=rules_model.rules_numbered,
+        )
+
+    class_session.add(moderation_rule)
+
+    await class_session.commit()
+
+    yield
 
     if delete_marker:
-        delete_task_response = await DeleteModerationRules(user_id=class_db_user.id)
-        assert delete_task_response.successful
+        class_session.delete(moderation_rule)
+        await class_session.commit()
