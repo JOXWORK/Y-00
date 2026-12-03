@@ -66,6 +66,7 @@ class TestModerationRules(NegativeModerationRulesTest):
         class_httpx_client: AsyncClient,
         url_rules,
         class_db_rules: dict,
+        class_rules_db_absence_check,
     ):
         response = await class_httpx_client.delete(
             url=url_rules.delete,
@@ -80,5 +81,3 @@ class TestModerationRules(NegativeModerationRulesTest):
             response_content=response.content,
             validation_model=None,
         )
-
-        #! написать additional check на отсутствие в бд записи с правилами
