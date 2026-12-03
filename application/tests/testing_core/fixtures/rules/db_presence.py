@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from sqlalchemy.ext.asyncio import AsyncSession
 
 
-@pytest_asyncio.fixture(scope="class", loop_scope="class")
+@pytest_asyncio.fixture(scope="function", loop_scope="class")
 async def class_rules_db_presence_check(class_db_user: User, class_session: AsyncSession):
 
     yield
