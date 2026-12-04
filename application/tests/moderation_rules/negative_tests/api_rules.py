@@ -10,8 +10,6 @@ if TYPE_CHECKING:
     from httpx import AsyncClient
     from tests.testing_core.schemas.rules import RulesModel
 
-#! добавить проверки наличия/отсутсвтия записей правил в бд
-
 
 class NegativeAPIRulesTest:
     async def test_create_rules_with_wrong_json_data(
@@ -25,7 +23,7 @@ class NegativeAPIRulesTest:
 
         for rule_dict in (
             {"rules1": rules_model.rules},
-            {"rules_numbered1": rules_model.rules_numbered},  #! api не должен принимать никаких других ключей кроме rules
+            {"rules_numbered": rules_model.rules_numbered},
         ):
             response = await class_httpx_client.post(
                 url=url_rules.create,
