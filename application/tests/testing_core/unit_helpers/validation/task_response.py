@@ -20,7 +20,7 @@ async def task_response_validate(
     *,
     retries: int = 3,
     delay: int = 2,
-    unsuccessful_ok: bool = False,
+    expected_success: bool = True,
 ) -> TP_SCHEMA:
     task_id_schema = TaskIDSchema.model_validate_json(response_content)
 
@@ -36,8 +36,7 @@ async def task_response_validate(
             await asyncio.sleep(delay)
             continue
 
-        if not unsuccessful_ok:
-            assert task_response_schema.successful
+        assert task_response_schema.successful is expected_success
 
         task_content = task_response_schema.content
 

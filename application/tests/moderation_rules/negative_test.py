@@ -45,7 +45,7 @@ class NegativeModerationRulesTest:
             class_httpx_client,
             response_content=response.content,
             validation_model=TaskMessageSchema,
-            unsuccessful_ok=True,
+            expected_success=False,
         )
 
         assert content.message == TaskResponseMessages.RULES_NOT_FOUND
@@ -68,7 +68,7 @@ class NegativeModerationRulesTest:
             class_httpx_client,
             response_content=response.content,
             validation_model=TaskMessageSchema,
-            unsuccessful_ok=True,
+            expected_success=False,
         )
 
         assert content.message == TaskResponseMessages.RULES_NOT_FOUND
