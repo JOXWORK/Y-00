@@ -45,6 +45,3 @@ class RulesValidationSchema(BaseModel):
             return data
 
         raise ValueError("Input data should be a dicatonary type")
-
-
-#! проверить валидацию данных схемой
