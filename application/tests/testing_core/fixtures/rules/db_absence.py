@@ -11,6 +11,8 @@ import pytest_asyncio
 from core.models.moderation_rule import ModerationRule
 from sqlalchemy import select
 
+from .rules_messages import PytestMessages
+
 
 @pytest_asyncio.fixture(scope="function", loop_scope="class")
 async def class_rules_db_absence_check(class_db_user: User, class_session: AsyncSession):
@@ -21,5 +23,5 @@ async def class_rules_db_absence_check(class_db_user: User, class_session: Async
     sqla_result = await class_session.execute(query)
     moderation_rule = sqla_result.scalar_one_or_none()
 
-    if moderation_rule:
-        pytest.fail("Rules was not deleted")
+    if moderation_rule is not None:
+        pytest.fail(PytestMessages.RULES_WAS_NOT_DELETED)
