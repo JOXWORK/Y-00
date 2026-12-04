@@ -21,13 +21,35 @@ class NegativeAPIRulesTest:
         rules_model: RulesModel,
         url_rules,
     ):
-        response = await class_httpx_client.post(
-            url=url_rules.create,
-            headers=class_db_auth_header,
-            json={"rules1": rules_model.rules},
-        )
 
-        assert response.status_code == 422
+        for rule_dict in (
+            {"rules1": rules_model.rules},
+            {"rules_numbered1": rules_model.rules_numbered},
+        ):
+            response = await class_httpx_client.post(
+                url=url_rules.create,
+                headers=class_db_auth_header,
+                json=rule_dict,
+            )
+
+            assert response.status_code == 422
+
+        for value_type in (
+            1,
+            3.14,
+            True,
+            None,
+            {"Wrong type test": 1},
+            ("Wrong type test",),
+            ["Wrong type test"],
+        ):
+            response = await class_httpx_client.post(
+                url=url_rules.create,
+                headers=class_db_auth_header,
+                json={"rules": value_type},
+            )
+
+            assert response.status_code == 422
 
     async def test_get_rules_after_delete(
         self,
