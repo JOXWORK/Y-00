@@ -23,6 +23,7 @@ class NegativeAPIRulesTest:
 
         for rule_dict in (
             {"rules1": rules_model.rules},
+            {"rules": rules_model.rules_numbered},
             {"rules_numbered": rules_model.rules_numbered},
         ):
             response = await class_httpx_client.post(
