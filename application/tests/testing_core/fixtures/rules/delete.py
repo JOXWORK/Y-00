@@ -28,3 +28,30 @@ async def class_db_delete_rules(class_db_user: User, class_session: AsyncSession
 
     await class_session.delete(moderation_rule)
     await class_session.commit()
+
+
+@pytest_asyncio.fixture(scope="function", loop_scope="class")
+async def class_db_delete_rules_if_exists(class_db_user: User, class_session: AsyncSession):
+
+    yield
+
+    query = select(ModerationRule).where(ModerationRule.user_id == class_db_user.id)
+    sqla_result = await class_session.execute(query)
+    moderation_rule = sqla_result.scalar_one_or_none()
+
+    if moderation_rule is not None:
+        await class_session.delete(moderation_rule)
+        await class_session.commit()
+
+
+@pytest_asyncio.fixture(scope="function", loop_scope="class")
+async def class_prepare_db_delete_rules_if_exists(class_db_user: User, class_session: AsyncSession):
+    query = select(ModerationRule).where(ModerationRule.user_id == class_db_user.id)
+    sqla_result = await class_session.execute(query)
+    moderation_rule = sqla_result.scalar_one_or_none()
+
+    if moderation_rule is not None:
+        await class_session.delete(moderation_rule)
+        await class_session.commit()
+
+    yield
