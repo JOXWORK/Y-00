@@ -36,7 +36,16 @@ async def task_response_validate(
             await asyncio.sleep(delay)
             continue
 
-        assert task_response_schema.successful is expected_success
+        if task_response_schema.successful is not expected_success:
+            pytest.fail(
+                "".join(
+                    (
+                        "Task successful marker does not match with expected success flag: ",
+                        f"[task_successful={task_response_schema.successful}, ",
+                        f"expected_success={expected_success}]",
+                    )
+                )
+            )
 
         task_content = task_response_schema.content
 
