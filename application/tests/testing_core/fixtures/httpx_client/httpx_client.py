@@ -6,4 +6,3 @@ from httpx import AsyncClient
 async def class_httpx_client():
     async with AsyncClient() as client:
         yield client
-        await client.aclose()
