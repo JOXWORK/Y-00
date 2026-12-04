@@ -10,8 +10,10 @@ if TYPE_CHECKING:
     from httpx import AsyncClient
     from tests.testing_core.schemas.rules import RulesModel
 
+#! добавить проверки наличия/отсутсвтия записей правил в бд
 
-class NegativeModerationRulesTest:
+
+class NegativeAPIRulesTest:
     async def test_create_rules_with_wrong_json_data(
         self,
         class_db_auth_header: dict,

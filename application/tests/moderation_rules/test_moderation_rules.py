@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
-from negative_test import NegativeModerationRulesTest
+from negative_tests.common import NegativeCommon
 from tests.testing_core.schemas.rules import RulesValidationSchema
 from tests.testing_core.unit_helpers.validation.task_response import task_response_validate
 
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 @pytest.mark.asyncio(loop_scope="class")
-class TestModerationRules(NegativeModerationRulesTest):
+class TestModerationRules(NegativeCommon):
     async def test_create_rules(
         self,
         class_db_auth_header: dict,
