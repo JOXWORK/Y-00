@@ -67,5 +67,5 @@ async def class_db_rules(
     yield
 
     if delete_marker:
-        class_session.delete(moderation_rule)
+        await class_session.delete(moderation_rule)
         await class_session.commit()
