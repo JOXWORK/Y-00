@@ -4,12 +4,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 from negative_test import NegativeModerationRulesTest
-from tests.testing_core.schemas.rules import RulesModel, RulesValidationSchema
+from tests.testing_core.schemas.rules import RulesValidationSchema
 from tests.testing_core.unit_helpers.validation.task_response import task_response_validate
 
 if TYPE_CHECKING:
     from core.models.user import User
     from httpx import AsyncClient
+    from tests.testing_core.schemas.rules import RulesModel
 
 
 @pytest.mark.asyncio(loop_scope="class")
@@ -43,7 +44,7 @@ class TestModerationRules(NegativeModerationRulesTest):
         class_db_auth_header: dict,
         class_httpx_client: AsyncClient,
         url_rules,
-        class_db_rules: dict,
+        class_db_rules,
         class_rules_db_presence_check_with_delete,
     ):
         response = await class_httpx_client.post(
@@ -65,7 +66,7 @@ class TestModerationRules(NegativeModerationRulesTest):
         class_db_auth_header: dict,
         class_httpx_client: AsyncClient,
         url_rules,
-        class_db_rules: dict,
+        class_db_rules,
         class_rules_db_absence_check,
     ):
         response = await class_httpx_client.delete(
