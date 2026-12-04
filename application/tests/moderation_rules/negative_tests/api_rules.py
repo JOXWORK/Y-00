@@ -20,11 +20,12 @@ class NegativeAPIRulesTest:
         class_httpx_client: AsyncClient,
         rules_model: RulesModel,
         url_rules,
+        class_db_delete_rules_if_exists,
     ):
 
         for rule_dict in (
             {"rules1": rules_model.rules},
-            {"rules_numbered1": rules_model.rules_numbered},
+            {"rules_numbered1": rules_model.rules_numbered},  #! api не должен принимать никаких других ключей кроме rules
         ):
             response = await class_httpx_client.post(
                 url=url_rules.create,
@@ -56,6 +57,7 @@ class NegativeAPIRulesTest:
         class_db_auth_header: dict,
         class_httpx_client: AsyncClient,
         url_rules,
+        class_prepare_db_delete_rules_if_exists,
     ):
         response = await class_httpx_client.post(
             url=url_rules.get,
@@ -79,6 +81,7 @@ class NegativeAPIRulesTest:
         class_db_auth_header: dict,
         class_httpx_client: AsyncClient,
         url_rules,
+        class_prepare_db_delete_rules_if_exists,
     ):
         response = await class_httpx_client.delete(
             url=url_rules.delete,
