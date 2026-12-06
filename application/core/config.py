@@ -192,12 +192,12 @@ class RateLimitSettings(BaseModel):
     )
 
     moderation_rules_create: RateLimitEndpoint = RateLimitEndpoint(
-        limit=2,
+        limit=5,
         timeout_sec=15,
     )
 
     moderation_rules_get: RateLimitEndpoint = RateLimitEndpoint(
-        limit=3,
+        limit=5,
         timeout_sec=20,
     )
 
