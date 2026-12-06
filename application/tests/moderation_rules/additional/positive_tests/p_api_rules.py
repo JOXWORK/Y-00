@@ -22,7 +22,7 @@ class PositiveAPIRulesTest:
     ):
         for rule_dict in (
             rules_model.rules,
-            # {"A": "ABBAB"},
+            rules_model.rules2,
         ):
             response = await class_httpx_client.post(
                 url=url_rules.create,
