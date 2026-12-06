@@ -46,9 +46,11 @@ class PositiveAPIRulesTest:
 
             assert response.status_code == 200
 
-            await task_response_validate(
+            result = await task_response_validate(
                 class_db_auth_header,
                 class_httpx_client,
                 response_content=response.content,
                 validation_model=RulesValidationSchema,
             )
+
+            assert result.rules == rule_dict
