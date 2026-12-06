@@ -1,6 +1,5 @@
 from enum import Enum
 
-from api.service.rules.numerate_dict import numerate_dict
 from pydantic import BaseModel, ConfigDict, model_validator
 
 
@@ -15,11 +14,19 @@ class RULES_ENUM(Enum):
         "запрещена реклама игорных сервисов": "ban",
     }
 
-    RULES_NUMBERED_1 = numerate_dict(RULES_1)
+    RULES_NUMBERED_1 = {
+        "0": {"запрещена реклама": "ban"},
+        "1": {"запрещен спам": "mute"},
+        "2": {"запрещены оскорбления": "жick"},
+        "3": {"запрещена скрытая реклама": "ban"},
+        "4": {"запрещена реклама профиля": "ban"},
+        "5": {"запрещена реклама 18+ и не легальных ресурсов": "ban"},
+        "6": {"запрещена реклама игорных сервисов": "ban"},
+    }
 
     RULES_2 = {"bad thing": "action"}
 
-    RULES_NUMBERED_2 = numerate_dict(RULES_2)
+    RULES_NUMBERED_2 = {"0": {"bad thing": "action"}}
 
 
 class RulesModel(BaseModel):
