@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, model_validator
 
 
 class RULES_ENUM(Enum):
-    RULES = {
+    RULES_1 = {
         "запрещена реклама": "ban",
         "запрещен спам": "mute",
         "запрещены оскорбления": "жick",
@@ -15,12 +15,19 @@ class RULES_ENUM(Enum):
         "запрещена реклама игорных сервисов": "ban",
     }
 
-    RULES_NUMBERED = numerate_dict(RULES)
+    RULES_NUMBERED_1 = numerate_dict(RULES_1)
+
+    RULES_2 = {"bad thing": "action"}
+
+    RULES_NUMBERED_2 = numerate_dict(RULES_2)
 
 
 class RulesModel(BaseModel):
-    rules: dict[str, str] = RULES_ENUM.RULES.value
-    rules_numbered: dict[str, dict[str, str]] = RULES_ENUM.RULES_NUMBERED.value
+    rules: dict[str, str] = RULES_ENUM.RULES_1.value
+    rules_numbered: dict[str, dict[str, str]] = RULES_ENUM.RULES_NUMBERED_1.value
+
+    rules2: dict[str, str] = RULES_ENUM.RULES_2.value
+    rules_numbered2: dict[str, dict[str, str]] = RULES_ENUM.RULES_NUMBERED_2.value
 
 
 class RulesValidationSchema(BaseModel):
@@ -37,10 +44,12 @@ class RulesValidationSchema(BaseModel):
             rules = data.get("rules")
             rules_numbered = data.get("rules_numbered")
 
-            if rules != RULES_ENUM.RULES.value:
-                raise ValueError(f"Input rules is not compare installed rules [input={rules}]")
-            if rules_numbered != RULES_ENUM.RULES_NUMBERED.value:
-                raise ValueError(f"Input numbered rules is not compare installed numbered rules [input={rules_numbered}]")
+            if rules != RULES_ENUM.RULES_1.value:
+                if rules != RULES_ENUM.RULES_2.value:
+                    raise ValueError(f"Input rules is not compare installed rules [input={rules}]")
+            if rules_numbered != RULES_ENUM.RULES_NUMBERED_1.value:
+                if rules_numbered != RULES_ENUM.RULES_NUMBERED_2.value:
+                    raise ValueError(f"Input numbered rules is not compare installed numbered rules [input={rules_numbered}]")
 
             return data
 
