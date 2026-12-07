@@ -1,10 +1,5 @@
 # ruff: noqa: F401, I001
 
-<<<<<<< HEAD
-from .hello_world.for_loop_task_example import for_loop_task_example_task
-
-__all__ = ("for_loop_task_example_task",)
-=======
 # Tasks
 from .hello_world.for_loop_task_example import for_loop_task_example_task
 from .moderation_rules.set_moderation_rules import SetModerationRules
@@ -21,4 +16,3 @@ __all__ = (
     "DeleteModerationRules",
     "GetHealthState",
 )
->>>>>>> external/main

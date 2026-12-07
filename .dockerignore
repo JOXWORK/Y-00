@@ -89,11 +89,7 @@ venv/
 .vscode/
 
 # Dir with test files
-<<<<<<< HEAD
-stuff
-=======
 application/stuff/
 
 # Application env files
 application/environment/
->>>>>>> external/main

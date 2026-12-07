@@ -221,9 +221,6 @@ __marimo__/
 _superuser_*.py
 
 # Dir with test files
-<<<<<<< HEAD
-stuff
-=======
 stuff
 
 # Ignore non template env files
@@ -233,4 +230,3 @@ stuff
 # Ignore all files into prototypes dir except .keep file
 application/sandbox/pystorage/*
 !application/sandbox/pystorage/.keep
->>>>>>> external/main
