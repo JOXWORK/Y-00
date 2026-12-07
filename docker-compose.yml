@@ -1,3 +1,28 @@
+<<<<<<< HEAD
+=======
+x-application-env-files:
+  env-postgres-template: &env-postgres-template application/environment/native/.env.postgres.template
+  env-grafana-template: &env-grafana-template application/environment/native/.env.grafana.template
+  env-pgadmin-template: &env-pgadmin-template application/environment/native/.env.pgadmin.template
+  env-redis-template: &env-redis-template application/environment/.env.redis.template
+  
+  env-postgres: &env-postgres application/environment/native/.env.postgres
+  env-pgadmin: &env-pgadmin application/environment/native/.env.pgadmin
+  env-grafana: &env-grafana application/environment/native/.env.grafana
+  env-template: &env-template application/environment/.env.template
+  env-redis: &env-redis application/environment/.env.redis
+  dot-env: &dot-env application/environment/.env
+
+x-application-common-image-env-list: &application-common-image-env-list
+  - *env-postgres-template
+  - *env-redis-template
+  - *env-postgres
+  - *env-template
+  - *env-redis
+  - *dot-env
+
+
+>>>>>>> external/main
 services:
   app:
     restart: always
@@ -5,16 +30,33 @@ services:
       dockerfile: ./docker-build/Dockerfile
       context: ./
       target: app
+<<<<<<< HEAD
     environment:
       APPLICATION__DB__URL: postgresql+asyncpg://user:password@pg:5432/fastapi_application
     depends_on:
       pg:
         condition: service_healthy
+=======
+    depends_on:
+      pg:
+        condition: service_healthy
+    env_file: 
+      *application-common-image-env-list
+    healthcheck:
+      test: ["CMD", "python", "utils/executable/healthchecks/app.py"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+>>>>>>> external/main
     ports:
       - "8000:8000"
     develop:
       watch:
+<<<<<<< HEAD
         # - action: sync+restart
+=======
+>>>>>>> external/main
         - action: sync
           path: ./application
           target: /application
@@ -23,7 +65,10 @@ services:
         - action: rebuild
           path: ./pyproject.toml
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> external/main
   worker:
     restart: always
     build:
@@ -33,8 +78,22 @@ services:
     depends_on:
       - redis
       - pg
+<<<<<<< HEAD
     command: taskiq worker core.taskiq.broker:broker core.tasks
     scale: 1
+=======
+    env_file:
+      *application-common-image-env-list
+    healthcheck:
+      test: ["CMD", "python", "utils/executable/healthchecks/worker.py"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+    command: taskiq worker core.taskiq.broker:broker core.tasks
+    deploy:
+      replicas: 1
+>>>>>>> external/main
     develop:
       watch:
         - action: sync+restart
@@ -43,16 +102,73 @@ services:
         - action: sync+restart
           path: ./application/core/taskiq
           target: /application/core/taskiq
+<<<<<<< HEAD
 
+=======
+        - action: sync+restart
+          path: ./application/core/task_depends
+          target: /application/core/task_depends
+
+  tests:
+    restart: no
+    build:
+      dockerfile: ./docker-build/Dockerfile
+      context: ./
+      target: tests
+    depends_on:
+      pg:
+        condition: service_healthy
+      app:
+        condition: service_healthy
+      worker:
+        condition: service_healthy
+    env_file: 
+      *application-common-image-env-list
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./application
+          target: /application
+        - action: rebuild
+          path: ./poetry.lock
+        - action: rebuild
+          path: ./pyproject.toml
+
+  sandbox:
+    profiles:
+      - sandbox
+    restart: no
+    build:
+      dockerfile: ./docker-build/Dockerfile
+      context: ./
+      target: sandbox
+    env_file: 
+      *application-common-image-env-list
+    develop:
+      watch:
+        - action: sync
+          path: ./application
+          target: /application
+        - action: rebuild
+          path: ./poetry.lock
+        - action: rebuild
+          path: ./pyproject.toml
+>>>>>>> external/main
 
   pg:
     image: postgres:17.6
     restart: always
     shm_size: 128mb
+<<<<<<< HEAD
     environment:
       POSTGRES_DB: fastapi_application
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
+=======
+    env_file:
+      - *env-postgres-template
+      - *env-postgres
+>>>>>>> external/main
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "user", "-d", "fastapi_application"]
       interval: 3s
@@ -66,6 +182,7 @@ services:
   pgadmin:
     image: elestio/pgadmin
     restart: always
+<<<<<<< HEAD
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@example.com
       PGADMIN_DEFAULT_PASSWORD: admin
@@ -73,6 +190,16 @@ services:
     depends_on:
       pg:
         condition: service_healthy
+=======
+    depends_on:
+      pg:
+        condition: service_healthy
+    environment:
+      PGADMIN_LISTEN_PORT: 8080
+    env_file:
+      - *env-pgadmin-template
+      - *env-pgadmin
+>>>>>>> external/main
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
@@ -84,8 +211,86 @@ services:
     depends_on:
       pg:
         condition: service_healthy
+<<<<<<< HEAD
     ports:
     - "6379:6379"
 
 volumes:
   pgdata:
+=======
+    env_file:
+     - *env-redis-template
+     - *env-redis
+    command:
+      - sh
+      - "-c"
+      - |
+        redis-server \
+          --appendonly "yes" \
+          --appendfsync everysec \
+          --auto-aof-rewrite-percentage "100" \
+          --auto-aof-rewrite-min-size 128mb \
+          --no-appendfsync-on-rewrite "yes" \
+          --user default "off" \
+          --user "$$APPLICATION__REDIS__USERNAME" "on" ">$$APPLICATION__REDIS__PASSWORD" "~*" "&*" "+@all" \
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  loki:
+    image: grafana/loki:3.7.7
+    restart: always
+    command:
+      - "-config.file=/etc/loki/loki-config.yml"
+    networks:
+      - monitoring
+    volumes:
+      - ./monitoring/loki/loki-config.yml:/etc/loki/loki-config.yml:ro
+      - loki-data:/loki
+
+  alloy:
+    image: grafana/alloy:v1.19.2
+    restart: always
+    depends_on:
+      - loki
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+    networks:
+      - monitoring
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./monitoring/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - alloy-data:/var/lib/alloy/data
+
+  grafana:
+    image: grafana/grafana:latest
+    restart: always
+    depends_on:
+      - loki
+    env_file:
+      - *env-grafana-template
+      - *env-grafana
+    networks:
+      - monitoring
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+
+
+networks:
+  monitoring:
+
+
+volumes:
+  pgdata:
+  redis_data:
+  loki-data:
+  alloy-data:
+  grafana-data:
+>>>>>>> external/main

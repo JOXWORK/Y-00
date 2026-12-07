@@ -5,6 +5,12 @@ from fastapi.security import HTTPBearer
 
 from api.dependencies.auth.backend import auth_backend
 from api.dependencies.auth.fastapi_users_instance import fastapi_users
+<<<<<<< HEAD
+=======
+from api.dependencies.auth.routers.register_own import get_register_router
+from api.dependencies.auth.routers.reset_own import get_reset_password_router
+from api.dependencies.auth.routers.verify_own import get_verify_router
+>>>>>>> external/main
 
 http_bearer = HTTPBearer(auto_error=False)
 
@@ -18,6 +24,7 @@ router.include_router(
 )
 
 router.include_router(
+<<<<<<< HEAD
     fastapi_users.get_register_router(UserRead, UserCreate),
 )
 
@@ -31,4 +38,23 @@ router.include_router(
 
 router.include_router(
     fastapi_users.get_reset_password_router(),
+=======
+    get_register_router(
+        user_schema=UserRead,
+        user_create_schema=UserCreate,
+        get_user_manager=fastapi_users.get_user_manager,
+    ),
+)
+
+router.include_router(
+    fastapi_users.get_users_router(user_schema=UserRead, user_update_schema=UserUpdate),
+)
+
+router.include_router(
+    get_verify_router(user_schema=UserRead, get_user_manager=fastapi_users.get_user_manager),
+)
+
+router.include_router(
+    get_reset_password_router(get_user_manager=fastapi_users.get_user_manager),
+>>>>>>> external/main
 )

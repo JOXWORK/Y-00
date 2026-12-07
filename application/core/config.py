@@ -1,6 +1,13 @@
+<<<<<<< HEAD
 from pathlib import Path
 
 from pydantic import BaseModel, PostgresDsn
+=======
+import logging
+from pathlib import Path
+
+from pydantic import BaseModel, PostgresDsn, SecretStr
+>>>>>>> external/main
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_DIR = Path(__file__).parent.parent
@@ -23,6 +30,14 @@ class ApiV1Prefix(BaseModel):
     router_v1: str = "/v1"
     hello_world: str = "/hello_world"
     auth: str = "/auth"
+<<<<<<< HEAD
+=======
+    auth_test: str = "/auth-test"
+    rules: str = "/moderation-rules/task"
+    message_moderation: str = "/message-moderation/task"
+    task_response: str = "/task-response"
+    service: str = "/service"
+>>>>>>> external/main
 
     @property
     def bearer_transport(self):
@@ -40,7 +55,21 @@ class ApiV1Prefix(BaseModel):
 
 class ApiV1Tags(BaseModel):
     hello_world: list[str] = ["Test routes"]
+<<<<<<< HEAD
     auth: list[str] = ["Auth"]
+=======
+
+    auth: list[str] = ["Auth"]
+    auth_test: list[str] = ["Auth test"]
+
+    rules: list[str] = ["Moderation rules"]
+
+    message_moderation: list[str] = ["Message moderation"]
+
+    task_response: list[str] = ["Task response"]
+
+    service: list[str] = ["Service"]
+>>>>>>> external/main
 
 
 class ApiV1Summary(BaseModel):
@@ -75,12 +104,29 @@ class DBSettings(BaseModel):
 
 class RedisConfig(BaseModel):
     url: str
+<<<<<<< HEAD
     ttl: int
 
 
 class RedisDB(BaseModel):
     cache: RedisConfig
     taskiq: RedisConfig
+=======
+
+
+class RedisDBSettings(BaseModel):
+    username: str
+    password: str
+    rate_limit: RedisConfig
+    taskiq: RedisConfig
+    llm_response_journal: RedisConfig
+
+    def get_auth_credentials(self) -> dict:
+        return {
+            "username": self.username,
+            "password": self.password,
+        }
+>>>>>>> external/main
 
 
 class TaskiqBroker(BaseModel):
@@ -92,7 +138,11 @@ class TaskiqResultBackend(BaseModel):
     result_ex_time: int = 3600  # sec
 
 
+<<<<<<< HEAD
 class TaskiqConfig(BaseModel):
+=======
+class TaskiqSettings(BaseModel):
+>>>>>>> external/main
     broker: TaskiqBroker = TaskiqBroker()
     result_backend: TaskiqResultBackend = TaskiqResultBackend()
 
@@ -129,14 +179,96 @@ class HTTPBearerSchemeSettings(BaseModel):
     auto_error: bool = False
 
 
+<<<<<<< HEAD
+=======
+class RateLimitEndpoint(BaseModel):
+    limit: int
+    timeout_sec: int  # seconds
+
+
+class RateLimitSettings(BaseModel):
+    hmac_secret: str
+
+    rate_limit: RateLimitEndpoint = RateLimitEndpoint(
+        limit=3,
+        timeout_sec=3600,
+    )
+
+    user_email_rate_limit: RateLimitEndpoint = RateLimitEndpoint(
+        limit=1,
+        timeout_sec=600,
+    )
+
+    pydantic_schema_rate_limit: RateLimitEndpoint = RateLimitEndpoint(
+        limit=4,
+        timeout_sec=10,
+    )
+
+    request_verify_token: RateLimitEndpoint = RateLimitEndpoint(
+        limit=1,
+        timeout_sec=600,
+    )
+
+    forgot_password: RateLimitEndpoint = RateLimitEndpoint(
+        limit=1,
+        timeout_sec=600,
+    )
+
+    fastapi_users__register: RateLimitEndpoint = RateLimitEndpoint(
+        limit=2,
+        timeout_sec=60,
+    )
+
+    moderation_rules_create: RateLimitEndpoint = RateLimitEndpoint(
+        limit=5,
+        timeout_sec=15,
+    )
+
+    moderation_rules_get: RateLimitEndpoint = RateLimitEndpoint(
+        limit=5,
+        timeout_sec=20,
+    )
+
+    message_moderation_send_message: RateLimitEndpoint = RateLimitEndpoint(
+        limit=2,
+        timeout_sec=5,
+    )
+
+    task_response: RateLimitEndpoint = RateLimitEndpoint(
+        limit=20,
+        timeout_sec=5,
+    )
+
+
+class CloudRuAPISettings(BaseModel):
+    model: str = "deepseek-ai/DeepSeek-V4-Pro"
+    url: str
+    key: SecretStr
+
+
+class LLMResponseJournalSettings(BaseModel):
+    lifetime_days: int = 3
+    lifetime_hours: int = 0
+
+
+class TaskLoggerSettings(BaseModel):
+    name: str = "task_logger"
+    level: int = logging.INFO
+
+
+>>>>>>> external/main
 class Settings(BaseSettings):
     ROOT_DIR: Path = ROOT_DIR
 
     model_config = SettingsConfigDict(
+<<<<<<< HEAD
         env_file=(
             ".env.template",
             ".env",
         ),
+=======
+        env_file=None,
+>>>>>>> external/main
         env_file_encoding="UTF-8",
         case_sensitive=False,
         env_nested_delimiter="__",
@@ -149,12 +281,29 @@ class Settings(BaseSettings):
 
     db: DBSettings
 
+<<<<<<< HEAD
     redis: RedisDB
 
     taskiq: TaskiqConfig = TaskiqConfig()
 
     auth: AuthSettings
 
+=======
+    redis: RedisDBSettings
+
+    taskiq: TaskiqSettings = TaskiqSettings()
+
+    auth: AuthSettings
+
+    rate_limit: RateLimitSettings
+
+    cloud_ru_api: CloudRuAPISettings
+
+    llm_response_journal: LLMResponseJournalSettings = LLMResponseJournalSettings()
+
+    task_logger: TaskLoggerSettings = TaskLoggerSettings()
+
+>>>>>>> external/main
 
 ## Допустимо передовать в env_file кортеж из нескольких .env файлов, перегружающих друг друга и значения конфига.
 ## Например, env_file=(".env", ".env.template"). В .env указывается secrets информация, перегружая информацию из .env.template.
