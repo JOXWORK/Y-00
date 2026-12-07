@@ -25,8 +25,6 @@ class ApiV1Prefix(BaseModel):
     hello_world: str = "/hello_world"
     auth: str = "/auth"
     auth_test: str = "/auth-test"
-    rules: str = "/moderation-rules/task"
-    message_moderation: str = "/message-moderation/task"
     task_response: str = "/task-response"
     service: str = "/service"
 
@@ -49,10 +47,6 @@ class ApiV1Tags(BaseModel):
 
     auth: list[str] = ["Auth"]
     auth_test: list[str] = ["Auth test"]
-
-    rules: list[str] = ["Moderation rules"]
-
-    message_moderation: list[str] = ["Message moderation"]
 
     task_response: list[str] = ["Task response"]
 
