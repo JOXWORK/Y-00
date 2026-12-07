@@ -1,13 +1,7 @@
-<<<<<<< HEAD
-from pathlib import Path
-
-from pydantic import BaseModel, PostgresDsn
-=======
 import logging
 from pathlib import Path
 
 from pydantic import BaseModel, PostgresDsn, SecretStr
->>>>>>> external/main
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_DIR = Path(__file__).parent.parent
@@ -30,14 +24,11 @@ class ApiV1Prefix(BaseModel):
     router_v1: str = "/v1"
     hello_world: str = "/hello_world"
     auth: str = "/auth"
-<<<<<<< HEAD
-=======
     auth_test: str = "/auth-test"
     rules: str = "/moderation-rules/task"
     message_moderation: str = "/message-moderation/task"
     task_response: str = "/task-response"
     service: str = "/service"
->>>>>>> external/main
 
     @property
     def bearer_transport(self):
@@ -55,9 +46,6 @@ class ApiV1Prefix(BaseModel):
 
 class ApiV1Tags(BaseModel):
     hello_world: list[str] = ["Test routes"]
-<<<<<<< HEAD
-    auth: list[str] = ["Auth"]
-=======
 
     auth: list[str] = ["Auth"]
     auth_test: list[str] = ["Auth test"]
@@ -69,7 +57,6 @@ class ApiV1Tags(BaseModel):
     task_response: list[str] = ["Task response"]
 
     service: list[str] = ["Service"]
->>>>>>> external/main
 
 
 class ApiV1Summary(BaseModel):
@@ -104,14 +91,6 @@ class DBSettings(BaseModel):
 
 class RedisConfig(BaseModel):
     url: str
-<<<<<<< HEAD
-    ttl: int
-
-
-class RedisDB(BaseModel):
-    cache: RedisConfig
-    taskiq: RedisConfig
-=======
 
 
 class RedisDBSettings(BaseModel):
@@ -126,7 +105,6 @@ class RedisDBSettings(BaseModel):
             "username": self.username,
             "password": self.password,
         }
->>>>>>> external/main
 
 
 class TaskiqBroker(BaseModel):
@@ -138,11 +116,7 @@ class TaskiqResultBackend(BaseModel):
     result_ex_time: int = 3600  # sec
 
 
-<<<<<<< HEAD
-class TaskiqConfig(BaseModel):
-=======
 class TaskiqSettings(BaseModel):
->>>>>>> external/main
     broker: TaskiqBroker = TaskiqBroker()
     result_backend: TaskiqResultBackend = TaskiqResultBackend()
 
@@ -179,8 +153,6 @@ class HTTPBearerSchemeSettings(BaseModel):
     auto_error: bool = False
 
 
-<<<<<<< HEAD
-=======
 class RateLimitEndpoint(BaseModel):
     limit: int
     timeout_sec: int  # seconds
@@ -256,19 +228,11 @@ class TaskLoggerSettings(BaseModel):
     level: int = logging.INFO
 
 
->>>>>>> external/main
 class Settings(BaseSettings):
     ROOT_DIR: Path = ROOT_DIR
 
     model_config = SettingsConfigDict(
-<<<<<<< HEAD
-        env_file=(
-            ".env.template",
-            ".env",
-        ),
-=======
         env_file=None,
->>>>>>> external/main
         env_file_encoding="UTF-8",
         case_sensitive=False,
         env_nested_delimiter="__",
@@ -281,14 +245,6 @@ class Settings(BaseSettings):
 
     db: DBSettings
 
-<<<<<<< HEAD
-    redis: RedisDB
-
-    taskiq: TaskiqConfig = TaskiqConfig()
-
-    auth: AuthSettings
-
-=======
     redis: RedisDBSettings
 
     taskiq: TaskiqSettings = TaskiqSettings()
@@ -303,7 +259,6 @@ class Settings(BaseSettings):
 
     task_logger: TaskLoggerSettings = TaskLoggerSettings()
 
->>>>>>> external/main
 
 ## Допустимо передовать в env_file кортеж из нескольких .env файлов, перегружающих друг друга и значения конфига.
 ## Например, env_file=(".env", ".env.template"). В .env указывается secrets информация, перегружая информацию из .env.template.

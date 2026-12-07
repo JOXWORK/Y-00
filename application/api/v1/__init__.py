@@ -6,14 +6,11 @@ from fastapi import APIRouter
 from .authentication.authentication import router as authentication_router
 from .authentication.reissue import router as reissue_router
 from .hello_world.views import router as hello_world_router
-<<<<<<< HEAD
-=======
 from .authentication_test.views import router as authentication_test_router
 from .rules.views import router as rules_router
 from .message_moderation.views import router as message_moderation_router
 from .task_response.views import router as task_response_router
 from .healthcheck.views import router as healthcheck_router
->>>>>>> external/main
 
 router = APIRouter(prefix=settings.api.v1.prefix.router_v1)
 
@@ -34,8 +31,6 @@ router.include_router(
     tags=settings.api.v1.tags.auth,
     prefix=settings.api.v1.prefix.auth,
 )
-<<<<<<< HEAD
-=======
 
 
 router.include_router(
@@ -67,4 +62,3 @@ router.include_router(
     tags=settings.api.v1.tags.service,
     prefix=settings.api.v1.prefix.service,
 )
->>>>>>> external/main

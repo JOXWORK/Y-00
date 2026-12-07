@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-=======
 x-application-env-files:
   env-postgres-template: &env-postgres-template application/environment/native/.env.postgres.template
   env-grafana-template: &env-grafana-template application/environment/native/.env.grafana.template
@@ -22,7 +20,6 @@ x-application-common-image-env-list: &application-common-image-env-list
   - *dot-env
 
 
->>>>>>> external/main
 services:
   app:
     restart: always
@@ -30,13 +27,6 @@ services:
       dockerfile: ./docker-build/Dockerfile
       context: ./
       target: app
-<<<<<<< HEAD
-    environment:
-      APPLICATION__DB__URL: postgresql+asyncpg://user:password@pg:5432/fastapi_application
-    depends_on:
-      pg:
-        condition: service_healthy
-=======
     depends_on:
       pg:
         condition: service_healthy
@@ -48,15 +38,10 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
->>>>>>> external/main
     ports:
       - "8000:8000"
     develop:
       watch:
-<<<<<<< HEAD
-        # - action: sync+restart
-=======
->>>>>>> external/main
         - action: sync
           path: ./application
           target: /application
@@ -65,10 +50,6 @@ services:
         - action: rebuild
           path: ./pyproject.toml
 
-<<<<<<< HEAD
-
-=======
->>>>>>> external/main
   worker:
     restart: always
     build:
@@ -78,10 +59,6 @@ services:
     depends_on:
       - redis
       - pg
-<<<<<<< HEAD
-    command: taskiq worker core.taskiq.broker:broker core.tasks
-    scale: 1
-=======
     env_file:
       *application-common-image-env-list
     healthcheck:
@@ -93,7 +70,6 @@ services:
     command: taskiq worker core.taskiq.broker:broker core.tasks
     deploy:
       replicas: 1
->>>>>>> external/main
     develop:
       watch:
         - action: sync+restart
@@ -102,9 +78,6 @@ services:
         - action: sync+restart
           path: ./application/core/taskiq
           target: /application/core/taskiq
-<<<<<<< HEAD
-
-=======
         - action: sync+restart
           path: ./application/core/task_depends
           target: /application/core/task_depends
@@ -153,22 +126,14 @@ services:
           path: ./poetry.lock
         - action: rebuild
           path: ./pyproject.toml
->>>>>>> external/main
 
   pg:
     image: postgres:17.6
     restart: always
     shm_size: 128mb
-<<<<<<< HEAD
-    environment:
-      POSTGRES_DB: fastapi_application
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
-=======
     env_file:
       - *env-postgres-template
       - *env-postgres
->>>>>>> external/main
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "user", "-d", "fastapi_application"]
       interval: 3s
@@ -182,15 +147,6 @@ services:
   pgadmin:
     image: elestio/pgadmin
     restart: always
-<<<<<<< HEAD
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@example.com
-      PGADMIN_DEFAULT_PASSWORD: admin
-      PGADMIN_LISTEN_PORT: 8080
-    depends_on:
-      pg:
-        condition: service_healthy
-=======
     depends_on:
       pg:
         condition: service_healthy
@@ -199,7 +155,6 @@ services:
     env_file:
       - *env-pgadmin-template
       - *env-pgadmin
->>>>>>> external/main
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
@@ -211,13 +166,6 @@ services:
     depends_on:
       pg:
         condition: service_healthy
-<<<<<<< HEAD
-    ports:
-    - "6379:6379"
-
-volumes:
-  pgdata:
-=======
     env_file:
      - *env-redis-template
      - *env-redis
@@ -293,4 +241,3 @@ volumes:
   loki-data:
   alloy-data:
   grafana-data:
->>>>>>> external/main

@@ -2,11 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-<<<<<<< HEAD
-from core.http.error_details import ReissueErrorDetails
-=======
 from core.http.error_details._reissue import ReissueErrorDetails
->>>>>>> external/main
 from core.schemas.authentication import TokenRefreshSchema
 from fastapi import APIRouter, Depends, HTTPException, status
 
@@ -30,11 +26,7 @@ async def reissue(
 
     if response is None:
         raise HTTPException(
-<<<<<<< HEAD
-            status_code=status.HTTP_401_UNAUTHORIZED,
-=======
             status_code=status.HTTP_400_BAD_REQUEST,
->>>>>>> external/main
             detail=ReissueErrorDetails.BAD_REFRESH_TOKEN,
         )
 
