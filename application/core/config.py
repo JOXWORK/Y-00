@@ -191,21 +191,6 @@ class RateLimitSettings(BaseModel):
         timeout_sec=60,
     )
 
-    moderation_rules_create: RateLimitEndpoint = RateLimitEndpoint(
-        limit=5,
-        timeout_sec=15,
-    )
-
-    moderation_rules_get: RateLimitEndpoint = RateLimitEndpoint(
-        limit=5,
-        timeout_sec=20,
-    )
-
-    message_moderation_send_message: RateLimitEndpoint = RateLimitEndpoint(
-        limit=2,
-        timeout_sec=5,
-    )
-
     task_response: RateLimitEndpoint = RateLimitEndpoint(
         limit=20,
         timeout_sec=5,
