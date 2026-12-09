@@ -1,7 +1,6 @@
 # ruff: noqa: F401, I001
 
 # Tasks
-from .hello_world.for_loop_task_example import for_loop_task_example_task
 from .__worker_healthcheck.get_health_state import GetHealthState
 
 __all__ = (
