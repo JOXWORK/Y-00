@@ -22,7 +22,6 @@ class ApiMainRouterSettings(BaseModel):
 
 class ApiV1Prefix(BaseModel):
     router_v1: str = "/v1"
-    hello_world: str = "/hello_world"
     auth: str = "/auth"
     auth_test: str = "/auth-test"
     task_response: str = "/task-response"
@@ -43,8 +42,6 @@ class ApiV1Prefix(BaseModel):
 
 
 class ApiV1Tags(BaseModel):
-    hello_world: list[str] = ["Test routes"]
-
     auth: list[str] = ["Auth"]
     auth_test: list[str] = ["Auth test"]
 
@@ -54,7 +51,7 @@ class ApiV1Tags(BaseModel):
 
 
 class ApiV1Summary(BaseModel):
-    hello_world: str = "This is a test router, take an order"
+    pass
 
 
 class ApiV1Subs(BaseModel):
