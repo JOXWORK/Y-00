@@ -1,3 +1,4 @@
+# ruff: noqa: F401, I001
 paths = [
     "session.session",
     "httpx_client.httpx_client",
