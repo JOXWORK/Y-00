@@ -5,19 +5,12 @@ from fastapi import APIRouter
 
 from .authentication.authentication import router as authentication_router
 from .authentication.reissue import router as reissue_router
-from .hello_world.views import router as hello_world_router
 from .authentication_test.views import router as authentication_test_router
 from .task_response.views import router as task_response_router
 from .healthcheck.views import router as healthcheck_router
 
 router = APIRouter(prefix=settings.api.v1.prefix.router_v1)
 
-
-router.include_router(
-    router=hello_world_router,
-    tags=settings.api.v1.tags.hello_world,
-    prefix=settings.api.v1.prefix.hello_world,
-)
 
 router.include_router(
     router=authentication_router,
