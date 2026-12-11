@@ -27,7 +27,7 @@ dependencies = [
 ]
 
 [project.scripts]
-init-empty-dot-env = "application.utils.executable.create_env_files.create_dot_env:main"
+create-dot-env = "application.utils.executable.create_env_files.create_dot_env:main"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
