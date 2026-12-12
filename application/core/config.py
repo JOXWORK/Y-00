@@ -22,11 +22,8 @@ class ApiMainRouterSettings(BaseModel):
 
 class ApiV1Prefix(BaseModel):
     router_v1: str = "/v1"
-    hello_world: str = "/hello_world"
     auth: str = "/auth"
     auth_test: str = "/auth-test"
-    rules: str = "/moderation-rules/task"
-    message_moderation: str = "/message-moderation/task"
     task_response: str = "/task-response"
     service: str = "/service"
 
@@ -45,14 +42,8 @@ class ApiV1Prefix(BaseModel):
 
 
 class ApiV1Tags(BaseModel):
-    hello_world: list[str] = ["Test routes"]
-
     auth: list[str] = ["Auth"]
     auth_test: list[str] = ["Auth test"]
-
-    rules: list[str] = ["Moderation rules"]
-
-    message_moderation: list[str] = ["Message moderation"]
 
     task_response: list[str] = ["Task response"]
 
@@ -60,7 +51,7 @@ class ApiV1Tags(BaseModel):
 
 
 class ApiV1Summary(BaseModel):
-    hello_world: str = "This is a test router, take an order"
+    pass
 
 
 class ApiV1Subs(BaseModel):
@@ -189,21 +180,6 @@ class RateLimitSettings(BaseModel):
     fastapi_users__register: RateLimitEndpoint = RateLimitEndpoint(
         limit=2,
         timeout_sec=60,
-    )
-
-    moderation_rules_create: RateLimitEndpoint = RateLimitEndpoint(
-        limit=5,
-        timeout_sec=15,
-    )
-
-    moderation_rules_get: RateLimitEndpoint = RateLimitEndpoint(
-        limit=5,
-        timeout_sec=20,
-    )
-
-    message_moderation_send_message: RateLimitEndpoint = RateLimitEndpoint(
-        limit=2,
-        timeout_sec=5,
     )
 
     task_response: RateLimitEndpoint = RateLimitEndpoint(
