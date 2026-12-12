@@ -43,7 +43,7 @@ target-version = "py313"
 extend-exclude = [
     "application/alembic/*",
     "application/core/models/*",
-    "application/core/tasks/__init__.py",
+    "__init__.py",
 ]
 
 [tool.ruff.lint]
