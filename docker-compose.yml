@@ -49,6 +49,8 @@ services:
           path: ./poetry.lock
         - action: rebuild
           path: ./pyproject.toml
+    volumes:
+      - ./application/alembic/versions:/application/alembic/versions
 
   worker:
     restart: always
@@ -126,6 +128,7 @@ services:
           path: ./poetry.lock
         - action: rebuild
           path: ./pyproject.toml
+    
 
   pg:
     image: postgres:17.6
