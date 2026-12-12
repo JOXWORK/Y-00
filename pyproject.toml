@@ -28,6 +28,7 @@ dependencies = [
 
 [project.scripts]
 create-dot-env = "application.utils.executable.create_env_files.create_dot_env:main"
+token-hex = "application.utils.executable.token_hex_generator.generator:main"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
