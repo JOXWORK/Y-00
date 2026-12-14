@@ -8,4 +8,4 @@ paths = [
     "dispose_engine.dispose",
 ]
 
-pytest_plugins = list(["tests.testing_core.fixtures." + path for path in paths])
+pytest_plugins = list(["tests.tcore.fixtures." + path for path in paths])

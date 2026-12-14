@@ -1,2 +1,1 @@
-
-pytest_plugins = ["tests.testing_core.fixtures"]
+pytest_plugins = ["tests.tcore.fixtures"]
