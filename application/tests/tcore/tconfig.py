@@ -44,9 +44,7 @@ class URLS(ApiV1Prefix):
         return self.root + endpoint_name
 
 
-class TestDepends(BaseModel):
-    __test__ = False
-
+class TSettings(BaseModel):
     user_credentials: UserCredentials = UserCredentials(
         username=generate_username(),
         password=token_hex(),
@@ -62,4 +60,4 @@ class TestDepends(BaseModel):
     urls: URLS = URLS()
 
 
-test_depends = TestDepends()
+tsettings = TSettings()

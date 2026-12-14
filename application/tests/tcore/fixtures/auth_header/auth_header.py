@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import orjson
 import pytest_asyncio
 
-from tests.tcore.test_depends import test_depends
+from tests.tcore.tconfig import tsettings
 
 if TYPE_CHECKING:
     from core.models.user import User
@@ -15,8 +15,8 @@ if TYPE_CHECKING:
 @pytest_asyncio.fixture(scope="class", loop_scope="class")
 async def class_db_auth_header(class_db_user: User, class_httpx_client: AsyncClient):
     response = await class_httpx_client.post(
-        url=test_depends.urls.endpoint("/auth/login"),
-        data=test_depends.user_credentials.login,
+        url=tsettings.urls.endpoint("/auth/login"),
+        data=tsettings.user_credentials.login,
     )
 
     assert response.status_code == 200

@@ -6,7 +6,7 @@ import pytest_asyncio
 from core.models.user import User
 from fastapi_users.password import PasswordHelper
 
-from tests.tcore.test_depends import test_depends
+from tests.tcore.tconfig import tsettings
 
 if TYPE_CHECKING:
     from sqlalchemy.ext.asyncio import AsyncSession
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 @pytest_asyncio.fixture(scope="class", loop_scope="class")
 async def class_db_user(class_session: AsyncSession):
-    user_credentials = test_depends.user_credentials.register
+    user_credentials = tsettings.user_credentials.register
 
     password = user_credentials.pop("password")
     user_credentials["hashed_password"] = PasswordHelper().hash(password)

@@ -7,7 +7,7 @@ from api.schemas.v1.task_id import TaskIDSchema
 from httpx import AsyncClient
 from pydantic import BaseModel, ValidationError
 
-from tests.tcore.test_depends import test_depends
+from tests.tcore.tconfig import tsettings
 
 TP_SCHEMA = TypeVar("VAL_SCHEMA", bound=BaseModel)
 
@@ -26,7 +26,7 @@ async def task_response_validate(
 
     for _ in range(retries):
         response = await class_httpx_client.get(
-            url=test_depends.urls.task_response(f"/get/{task_id_schema.task_id}"),
+            url=tsettings.urls.task_response(f"/get/{task_id_schema.task_id}"),
             headers=class_db_auth_header,
         )
         assert response.status_code == 200
