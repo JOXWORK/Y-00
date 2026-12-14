@@ -7,7 +7,7 @@ from api.schemas.v1.task_id import TaskIDSchema
 from httpx import AsyncClient
 from pydantic import BaseModel, ValidationError
 
-from tests.testing_core.test_depends import test_depends
+from tests.tcore.test_depends import test_depends
 
 TP_SCHEMA = TypeVar("VAL_SCHEMA", bound=BaseModel)
 

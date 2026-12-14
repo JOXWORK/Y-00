@@ -6,7 +6,7 @@ import pytest_asyncio
 from core.models.user import User
 from fastapi_users.password import PasswordHelper
 
-from tests.testing_core.test_depends import test_depends
+from tests.tcore.test_depends import test_depends
 
 if TYPE_CHECKING:
     from sqlalchemy.ext.asyncio import AsyncSession

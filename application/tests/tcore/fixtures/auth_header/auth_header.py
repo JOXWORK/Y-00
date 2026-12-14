@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import orjson
 import pytest_asyncio
 
-from tests.testing_core.test_depends import test_depends
+from tests.tcore.test_depends import test_depends
 
 if TYPE_CHECKING:
     from core.models.user import User
