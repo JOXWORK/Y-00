@@ -268,7 +268,7 @@ class Settings(BaseSettings):
 
     api: ApiCustoms = ApiCustoms()
 
-    routers: APITopRouters = APITopRouters()
+    routers: FastAPITopRouters = FastAPITopRouters()
 
     host: HostSettings
 
