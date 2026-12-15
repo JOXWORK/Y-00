@@ -65,6 +65,57 @@ class ApiCustoms(BaseModel):
     main_router: ApiMainRouterSettings = ApiMainRouterSettings()
 
 
+class APIV1Prefixes(BaseModel):
+    top_prefix: str = ""
+
+    v1: str = "/v1"
+    auth: str = "/auth"
+    auth_test: str = "/auth-test"
+    task_response: str = "/task-response"
+    service: str = "/service"
+
+    @property
+    def bearer_transport(self):
+        # api/v1/auth/login
+
+        return "".join(
+            [
+                self.top_prefix.replace("/", ""),
+                self.v1,
+                self.auth,
+                "/login",
+            ]
+        )
+
+
+class APIV1Tags(BaseModel):
+    auth: list[str] = ["Auth"]
+    auth_test: list[str] = ["Auth test"]
+    task_response: list[str] = ["Task response"]
+    service: list[str] = ["Service"]
+
+
+class APIV1Summary(BaseModel):
+    pass
+
+
+class APIV1Router(BaseModel):
+    top_prefix: str = ""
+
+    prefixes: APIV1Prefixes = APIV1Prefixes(top_prefix=top_prefix)
+    tags: APIV1Tags = APIV1Tags()
+    summary: APIV1Summary = APIV1Summary()
+
+
+class APIRestRouter(BaseModel):
+    prefix: str = "/api"
+    v1: APIV1Router = APIV1Router(top_prefix=prefix)
+
+
+class APITopLevelRouters(BaseModel):
+    api: APIRestRouter = APIRestRouter()
+
+
 class DBSettings(BaseModel):
     url: PostgresDsn
     echo: bool
@@ -217,6 +268,8 @@ class Settings(BaseSettings):
 
     api: ApiCustoms = ApiCustoms()
 
+    top_routers: APITopLevelRouters = APITopLevelRouters()
+
     host: HostSettings
 
     db: DBSettings
@@ -241,3 +294,5 @@ class Settings(BaseSettings):
 ## Такой подход удобен для загрузки файлов конфига в репозиторий, не раскрывая secrets информацию.
 
 settings = Settings()
+
+# print(settings.top_routers.api.v1.prefixes.bearer_transport)
