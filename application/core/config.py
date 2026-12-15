@@ -112,7 +112,7 @@ class APIRestRouter(BaseModel):
     v1: APIV1Router = APIV1Router(top_prefix=prefix)
 
 
-class APITopRouters(BaseModel):
+class FastAPITopRouters(BaseModel):
     api: APIRestRouter = APIRestRouter()
 
 
