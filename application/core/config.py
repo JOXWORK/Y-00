@@ -1,7 +1,7 @@
 import logging
 from pathlib import Path
 
-from pydantic import BaseModel, PostgresDsn, SecretStr
+from pydantic import BaseModel, Field, PostgresDsn, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_DIR = Path(__file__).parent.parent
@@ -102,7 +102,7 @@ class APIV1Summary(BaseModel):
 class APIV1Router(BaseModel):
     top_prefix: str = ""
 
-    prefixes: APIV1Prefixes = APIV1Prefixes(top_prefix=top_prefix)
+    prefixes: APIV1Prefixes = Field(default_factory=lambda data: APIV1Prefixes(top_prefix=data["top_prefix"]))
     tags: APIV1Tags = APIV1Tags()
     summary: APIV1Summary = APIV1Summary()
 
@@ -294,5 +294,3 @@ class Settings(BaseSettings):
 ## Такой подход удобен для загрузки файлов конфига в репозиторий, не раскрывая secrets информацию.
 
 settings = Settings()
-
-# print(settings.top_routers.api.v1.prefixes.bearer_transport)
