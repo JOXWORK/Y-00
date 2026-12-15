@@ -66,13 +66,13 @@ class ApiCustoms(BaseModel):
 
 
 class APIV1Prefixes(BaseModel):
-    top_prefix: str = ""
-
     this: str = "/v1"
     auth: str = "/auth"
     auth_test: str = "/auth-test"
     task_response: str = "/task-response"
     service: str = "/service"
+
+    top_prefix: str | None = None
 
     @property
     def bearer_transport(self):
@@ -81,11 +81,15 @@ class APIV1Prefixes(BaseModel):
         return "".join(
             [
                 self.top_prefix.replace("/", ""),
-                self.v1,
+                self.this,
                 self.auth,
                 "/login",
             ]
         )
+
+    @bearer_transport.setter
+    def bearer_transport(self, value: str):
+        self.top_prefix = value
 
 
 class APIV1Tags(BaseModel):
@@ -100,9 +104,7 @@ class APIV1Summary(BaseModel):
 
 
 class APIV1Router(BaseModel):
-    top_prefix: str = ""
-
-    prefixes: APIV1Prefixes = Field(default_factory=lambda data: APIV1Prefixes(top_prefix=data["top_prefix"]))
+    prefixes: APIV1Prefixes = APIV1Prefixes()
     tags: APIV1Tags = APIV1Tags()
     summary: APIV1Summary = APIV1Summary()
 
@@ -113,7 +115,9 @@ class APIRestPrefixes(BaseModel):
 
 class APIRestRouter(BaseModel):
     prefixes: APIRestPrefixes = APIRestPrefixes()
-    v1: APIV1Router = APIV1Router(top_prefix=prefix)
+
+    v1: APIV1Router = APIV1Router()
+    v1.prefixes.bearer_transport = prefixes.this
 
 
 class FastAPITopRouters(BaseModel):
