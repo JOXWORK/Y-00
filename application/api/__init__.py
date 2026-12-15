@@ -5,5 +5,5 @@ from fastapi import APIRouter
 
 from .v1 import router as v1_router
 
-router = APIRouter(prefix=settings.toprouters.api.prefix)
+router = APIRouter(prefix=settings.routers.api.prefix)
 router.include_router(router=v1_router)
