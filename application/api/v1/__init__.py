@@ -9,7 +9,7 @@ from .authentication_test.views import router as authentication_test_router
 from .task_response.views import router as task_response_router
 from .healthcheck.views import router as healthcheck_router
 
-router = APIRouter(prefix=settings.routers.api.v1.prefix)
+router = APIRouter(prefix=settings.routers.api.v1.prefixes.this)
 
 
 router.include_router(
