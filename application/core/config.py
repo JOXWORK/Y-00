@@ -107,8 +107,12 @@ class APIV1Router(BaseModel):
     summary: APIV1Summary = APIV1Summary()
 
 
+class APIRestPrefixes(BaseModel):
+    this: str = "/api"
+
+
 class APIRestRouter(BaseModel):
-    prefix: str = "/api"
+    prefixes: APIRestPrefixes = APIRestPrefixes()
     v1: APIV1Router = APIV1Router(top_prefix=prefix)
 
 
