@@ -112,7 +112,7 @@ class APIRestRouter(BaseModel):
     v1: APIV1Router = APIV1Router(top_prefix=prefix)
 
 
-class APITopLevelRouters(BaseModel):
+class APITopRouters(BaseModel):
     api: APIRestRouter = APIRestRouter()
 
 
@@ -268,7 +268,7 @@ class Settings(BaseSettings):
 
     api: ApiCustoms = ApiCustoms()
 
-    top_routers: APITopLevelRouters = APITopLevelRouters()
+    routers: APITopRouters = APITopRouters()
 
     host: HostSettings
 
