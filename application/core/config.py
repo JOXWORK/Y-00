@@ -68,6 +68,7 @@ class ApiCustoms(BaseModel):
 class APIV1Prefixes(BaseModel):
     top_prefix: str = ""
 
+    this: str = "/v1"
     auth: str = "/auth"
     auth_test: str = "/auth-test"
     task_response: str = "/task-response"
@@ -100,7 +101,6 @@ class APIV1Summary(BaseModel):
 
 class APIV1Router(BaseModel):
     top_prefix: str = ""
-    prefix: str = "/v1"
 
     prefixes: APIV1Prefixes = Field(default_factory=lambda data: APIV1Prefixes(top_prefix=data["top_prefix"]))
     tags: APIV1Tags = APIV1Tags()
