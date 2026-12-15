@@ -14,30 +14,30 @@ router = APIRouter(prefix=settings.routers.api.v1.prefix)
 
 router.include_router(
     router=authentication_router,
-    tags=settings.api.v1.tags.auth,
+    tags=settings.routers.api.v1.tags.auth,
 )
 
 router.include_router(
     router=reissue_router,
-    tags=settings.api.v1.tags.auth,
-    prefix=settings.api.v1.prefix.auth,
+    tags=settings.routers.api.v1.tags.auth,
+    prefix=settings.routers.api.v1.prefixes.auth,
 )
 
 
 router.include_router(
     router=authentication_test_router,
-    tags=settings.api.v1.tags.auth_test,
-    prefix=settings.api.v1.prefix.auth_test,
+    tags=settings.routers.api.v1.tags.auth_test,
+    prefix=settings.routers.api.v1.prefixes.auth_test,
 )
 
 router.include_router(
     router=task_response_router,
-    tags=settings.api.v1.tags.task_response,
-    prefix=settings.api.v1.prefix.task_response,
+    tags=settings.routers.api.v1.tags.task_response,
+    prefix=settings.routers.api.v1.prefixes.task_response,
 )
 
 router.include_router(
     router=healthcheck_router,
-    tags=settings.api.v1.tags.service,
-    prefix=settings.api.v1.prefix.service,
+    tags=settings.routers.api.v1.tags.service,
+    prefix=settings.routers.api.v1.prefixes.service,
 )
