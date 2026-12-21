@@ -12,7 +12,7 @@ from api.dependencies.auth.routers.verify_own import get_verify_router
 http_bearer = HTTPBearer(auto_error=False)
 
 router = APIRouter(
-    prefix=settings.api.v1.prefix.auth,
+    prefix=settings.routers.api.v1.prefixes.auth,
     dependencies=[Depends(http_bearer)],
 )
 
