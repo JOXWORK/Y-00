@@ -1,6 +1,6 @@
 from secrets import token_hex
 
-from core.config import ApiV1Prefix, FastAPITopRouters, settings
+from core.config import FastAPITopRouters, settings
 from pydantic import BaseModel
 
 
@@ -31,17 +31,17 @@ class UserCredentials(BaseModel):
         }
 
 
-class URLS(ApiV1Prefix):
-    root: str = "http://app:8000/api/v1"
+# class URLS(ApiV1Prefix):
+#     root: str = "http://app:8000/api/v1"
 
-    def model_post_init(self, __context):
-        super().model_post_init(__context)
+#     def model_post_init(self, __context):
+#         super().model_post_init(__context)
 
-        for name, body in ApiV1Prefix().model_dump().items():
-            setattr(self, name, lambda endpoint_name, body=body: self.root + body + endpoint_name)
+#         for name, body in ApiV1Prefix().model_dump().items():
+#             setattr(self, name, lambda endpoint_name, body=body: self.root + body + endpoint_name)
 
-    def endpoint(self, endpoint_name: str) -> str:
-        return self.root + endpoint_name
+#     def endpoint(self, endpoint_name: str) -> str:
+#         return self.root + endpoint_name
 
 
 class StrPath(str):
@@ -85,7 +85,7 @@ class TSettings(BaseModel):
         is_superuser=True,
     )
 
-    urls: URLS = URLS()
+    # urls: URLS = URLS()
 
 
 tsettings = TSettings()
