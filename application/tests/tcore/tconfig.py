@@ -69,10 +69,22 @@ class URLMapped(FastAPITopRouters):
     port: int = settings.host.port
     root: str = f"http://app:{port}/"
 
+    exclude: tuple = ("tags", "summary")
+
     def model_post_init(self, context):
         toprouters = FastAPITopRouters().model_dump()
 
+        self.raise_from_depth(target=toprouters, exclude=self.exclude)
+
         return super().model_post_init(context)
+
+    def raise_from_depth(self, target: dict, exclude: tuple, *, depth=0) -> dict:
+        print(depth)
+
+        if depth >= 50:
+            return
+
+        # for name, router in target.items() #! цикл с определнием паттерна и вызовом рекурсивной функции
 
 
 class TSettings(BaseModel):
