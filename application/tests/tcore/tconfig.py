@@ -67,8 +67,12 @@ class TopRoutersModel(FastAPITopRouters):
 class URLMapped(FastAPITopRouters):
     host: str = "app"
     port: int = settings.host.port
-
     root: str = f"http://app:{port}/"
+
+    def model_post_init(self, context):
+        toprouters = FastAPITopRouters().model_dump()
+
+        return super().model_post_init(context)
 
 
 class TSettings(BaseModel):
@@ -85,6 +89,8 @@ class TSettings(BaseModel):
     )
 
     # urls: URLS = URLS()
+
+    urls: URLMapped = URLMapped()
 
 
 tsettings = TSettings()
