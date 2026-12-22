@@ -61,6 +61,8 @@ class TopRoutersModel(FastAPITopRouters):
         for topname, toprouter in routers_dict.items():
             topprefix = toprouter["prefixes"]["this"]
 
+        return super().model_post_init(context)
+
 
 class URLMapped:
     def __init__(self):
