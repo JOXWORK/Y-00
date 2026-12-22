@@ -16,55 +16,6 @@ class HostSettings(BaseModel):
     uvc_workers: int
 
 
-class ApiMainRouterSettings(BaseModel):
-    prefix: str = "/api"
-
-
-class ApiV1Prefix(BaseModel):
-    router_v1: str = "/v1"
-    auth: str = "/auth"
-    auth_test: str = "/auth-test"
-    task_response: str = "/task-response"
-    service: str = "/service"
-
-    @property
-    def bearer_transport(self):
-        # api/v1/auth/login
-
-        return "".join(
-            [
-                ApiMainRouterSettings().prefix.replace("/", ""),
-                self.router_v1,
-                self.auth,
-                "/login",
-            ]
-        )
-
-
-class ApiV1Tags(BaseModel):
-    auth: list[str] = ["Auth"]
-    auth_test: list[str] = ["Auth test"]
-
-    task_response: list[str] = ["Task response"]
-
-    service: list[str] = ["Service"]
-
-
-class ApiV1Summary(BaseModel):
-    pass
-
-
-class ApiV1Subs(BaseModel):
-    prefix: ApiV1Prefix = ApiV1Prefix()
-    tags: ApiV1Tags = ApiV1Tags()
-    summary: ApiV1Summary = ApiV1Summary()
-
-
-class ApiCustoms(BaseModel):
-    v1: ApiV1Subs = ApiV1Subs()
-    main_router: ApiMainRouterSettings = ApiMainRouterSettings()
-
-
 class APIV1Prefixes(BaseModel):
     this: str = "/v1"
     auth: str = "/auth"
@@ -273,8 +224,6 @@ class Settings(BaseSettings):
         env_nested_delimiter="__",
         env_prefix="APPLICATION__",
     )
-
-    api: ApiCustoms = ApiCustoms()
 
     routers: FastAPITopRouters = FastAPITopRouters()
 
