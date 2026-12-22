@@ -1,6 +1,6 @@
 from secrets import token_hex
 
-from core.config import ApiV1Prefix
+from core.config import ApiV1Prefix, FastAPITopRouters, settings
 from pydantic import BaseModel
 
 
@@ -42,6 +42,34 @@ class URLS(ApiV1Prefix):
 
     def endpoint(self, endpoint_name: str) -> str:
         return self.root + endpoint_name
+
+
+class StrPath(str):
+    route: str | None = None
+
+    def path(self, endpoint: str) -> str:
+        return self.route + endpoint
+
+
+class TopRoutersModel(FastAPITopRouters):
+    root: str
+
+    def model_post_init(self, context):
+        routers_dict = self.model_dump()
+        routers_dict.pop("root")
+
+        for topname, toprouter in routers_dict.items():
+            topprefix = toprouter["prefixes"]["this"]
+
+
+class URLMapped:
+    def __init__(self):
+        self.host = "app"
+        self.port = settings.host.port
+
+        self.root = f"http://app:{self.port}/"
+
+        TopRoutersModel(root=self.root)
 
 
 class TSettings(BaseModel):
