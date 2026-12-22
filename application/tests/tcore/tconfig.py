@@ -64,14 +64,11 @@ class TopRoutersModel(FastAPITopRouters):
         return super().model_post_init(context)
 
 
-class URLMapped:
-    def __init__(self):
-        self.host = "app"
-        self.port = settings.host.port
+class URLMapped(FastAPITopRouters):
+    host: str = "app"
+    port: int = settings.host.port
 
-        self.root = f"http://app:{self.port}/"
-
-        TopRoutersModel(root=self.root)
+    root: str = f"http://app:{port}/"
 
 
 class TSettings(BaseModel):
