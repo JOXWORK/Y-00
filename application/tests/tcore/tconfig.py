@@ -82,9 +82,11 @@ class URLMapped(FastAPITopRouters):
         print(depth)
 
         if depth >= 50:
-            return
+            raise RecursionError("Max recursion depth reached")
 
-        # for name, router in target.items() #! цикл с определнием паттерна и вызовом рекурсивной функции
+        for key, value in {k: v for k, v in target.items() if k not in exclude}.items():
+            if isinstance(value, dict):
+                self.raise_from_depth(value, exclude, depth=depth + 1)
 
 
 class TSettings(BaseModel):
