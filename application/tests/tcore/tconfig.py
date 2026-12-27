@@ -67,45 +67,14 @@ class TopRoutersModel(FastAPITopRouters):
 class URLMapped(FastAPITopRouters):
     host: str = "app"
     port: int = settings.host.port
-    root: str = f"http://app:{port}/"
+    root: str = f"http://app:{port}"
 
     exclude: tuple = ("tags", "summary")
 
     def model_post_init(self, context):
         toprouters = FastAPITopRouters().model_dump()
 
-        print(toprouters, end="\n\n")
-        self.raise_from_depth(
-            target=toprouters,
-            exclude=self.exclude,
-            url=self.root,
-        )
-
         return super().model_post_init(context)
-
-    def raise_from_depth(
-        self,
-        target: dict,
-        exclude: tuple,
-        url: str,
-        *,
-        depth=0,
-    ) -> dict:
-        # print(depth)
-
-        if depth >= 50:
-            raise RecursionError("Max recursion depth reached")
-
-        for key, value in {k: v for k, v in target.items() if k not in exclude}.items():
-            if isinstance(value, dict):
-                self.raise_from_depth(
-                    target=value,
-                    exclude=exclude,
-                    url=url,
-                    depth=depth + 1,
-                )
-
-            print(depth, ":", key, ":", value)
 
 
 class TSettings(BaseModel):
