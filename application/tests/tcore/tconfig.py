@@ -76,6 +76,30 @@ class URLMapped(FastAPITopRouters):
 
         return super().model_post_init(context)
 
+    def extract_prefs(
+        self,
+        target: dict,
+        *,
+        depth: int = 0,
+        max_depth: int = 50,
+    ) -> dict:
+        if depth > max_depth:
+            raise RecursionError(f"Maximum dictionary nesting depth of {max_depth} exceeded")
+
+        result = {}
+
+        for key, value in target.items():
+            if isinstance(value, dict):
+                if key in self.exclude:
+                    continue
+
+                if key != "prefixes":
+                    value = self.extract_prefs(target=value, depth=depth + 1)
+
+                result[key] = value
+
+        return result
+
 
 class TSettings(BaseModel):
     user_credentials: UserCredentials = UserCredentials(
