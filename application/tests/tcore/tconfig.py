@@ -79,11 +79,52 @@ class URLMapped(FastAPITopRouters):
     def model_post_init(self, context):
         toprouters = FastAPITopRouters().model_dump()
 
-        map = {}
         for name, router in toprouters.items():
-            map[name] = self.prune_prefs(router)
+            prefs = self.prune_prefs(router)
+
+            self.map_prefs(
+                target=prefs,
+                url=self.root,
+                map=name,
+            )
 
         return super().model_post_init(context)
+
+    def map_prefs(
+        self,
+        target: dict,
+        url: str,
+        map: str = "",
+        *,
+        depth: int = 0,
+        max_depth: int = 50,
+    ) -> str | None:
+        if depth > max_depth:
+            raise MappingRecursionError(max_depth)
+
+        _url = url
+        _target = target
+        this_pref = None
+
+        if "this" in _target:
+            this_pref = _target["this"]
+            _target = {k: v for k, v in _target.items() if k != "this"}
+
+        for key, value in _target.items():
+            if isinstance(value, dict):
+                if key == "prefixes":
+                    _url = _url + self.map_prefs(target=value, url=_url, map=map + f".{key}")
+                    continue
+
+                self.map_prefs(target=value, url=_url, map=map + f".{key}")
+                continue
+
+        print(map, _url, this_pref)
+
+        if this_pref:
+            return this_pref
+
+        return None
 
     def prune_prefs(
         self,
