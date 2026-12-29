@@ -108,7 +108,7 @@ class URLMapped(FastAPITopRouters):
 
         if "this" in _target:
             this_pref = _target["this"]
-            _target = {k: v for k, v in _target.items() if k != "this"}
+            _target = {k: v for k, v in _target.items() if k not in ("this", "top_prefix")}
 
         for key, value in _target.items():
             if isinstance(value, dict):
@@ -119,7 +119,9 @@ class URLMapped(FastAPITopRouters):
                 self.map_prefs(target=value, url=_url, map=map + f".{key}")
                 continue
 
-        print(map, _url, this_pref)
+            # print(map, _url + this_pref + value)
+
+        # print(map, _url, this_pref)
 
         if this_pref:
             return this_pref
