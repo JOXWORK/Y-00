@@ -81,11 +81,11 @@ class URLMapped(FastAPITopRouters):
 
         map = {}
         for name, router in toprouters.items():
-            map[name] = self.extract_prefs(router)
+            map[name] = self.prune_prefs(router)
 
         return super().model_post_init(context)
 
-    def extract_prefs(
+    def prune_prefs(
         self,
         target: dict,
         *,
@@ -103,7 +103,7 @@ class URLMapped(FastAPITopRouters):
                     continue
 
                 if key != "prefixes":
-                    value = self.extract_prefs(target=value, depth=depth + 1)
+                    value = self.prune_prefs(target=value, depth=depth + 1)
 
                 result[key] = value
 
