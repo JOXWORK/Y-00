@@ -79,6 +79,10 @@ class URLMapped(FastAPITopRouters):
     def model_post_init(self, context):
         toprouters = FastAPITopRouters().model_dump()
 
+        map = {}
+        for name, router in toprouters.items():
+            map[name] = self.extract_prefs(router)
+
         return super().model_post_init(context)
 
     def extract_prefs(
