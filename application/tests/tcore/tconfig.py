@@ -64,6 +64,11 @@ class TopRoutersModel(FastAPITopRouters):
         return super().model_post_init(context)
 
 
+class MappingRecursionError(RecursionError):
+    def __init__(self, max_depth: int = 50, *, message: str = "Maximum dictionary nesting depth of %d exceeded"):
+        super().__init__(message % max_depth)
+
+
 class URLMapped(FastAPITopRouters):
     host: str = "app"
     port: int = settings.host.port
@@ -84,7 +89,7 @@ class URLMapped(FastAPITopRouters):
         max_depth: int = 50,
     ) -> dict:
         if depth > max_depth:
-            raise RecursionError(f"Maximum dictionary nesting depth of {max_depth} exceeded")
+            raise MappingRecursionError(max_depth)
 
         result = {}
 
