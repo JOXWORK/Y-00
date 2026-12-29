@@ -113,20 +113,25 @@ class URLMapped(FastAPITopRouters):
         for key, value in _target.items():
             if isinstance(value, dict):
                 if key == "prefixes":
-                    _url = _url + self.map_prefs(target=value, url=_url, map=map + f".{key}")
+                    _url = _url + self.map_prefs(
+                        target=value,
+                        url=_url,
+                        map=map + f".{key}",
+                        depth=depth + 1,
+                    )
                     continue
 
                 self.map_prefs(target=value, url=_url, map=map + f".{key}")
                 continue
 
-            # print(map, _url + this_pref + value)
+            print(map, _url + this_pref + value)
 
         # print(map, _url, this_pref)
 
-        if this_pref:
-            return this_pref
+        if not this_pref:
+            return None
 
-        return None
+        return this_pref
 
     def prune_prefs(
         self,
