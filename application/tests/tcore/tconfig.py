@@ -85,7 +85,7 @@ class URLMapped(FastAPITopRouters):
             self.map_prefs(
                 target=prefs,
                 url=self.base,
-                map=name,
+                mapp=name,
             )
 
         return super().model_post_init(context)
@@ -94,7 +94,7 @@ class URLMapped(FastAPITopRouters):
         self,
         target: dict,
         url: str,
-        map: str = "",
+        mapp: str = "",
         *,
         depth: int = 0,
         max_depth: int = 50,
@@ -116,21 +116,16 @@ class URLMapped(FastAPITopRouters):
                     _url = _url + self.map_prefs(
                         target=value,
                         url=_url,
-                        map=map + f".{key}",
+                        mapp=mapp + f".{key}",
                         depth=depth + 1,
                     )
                     continue
 
-                self.map_prefs(target=value, url=_url, map=map + f".{key}")
+                self.map_prefs(target=value, url=_url, mapp=mapp + f".{key}")  #! установить стартовую глубину, создать переменную _mapp
                 continue
 
             stru = StrU(value)
             stru.route = _url + this_pref + value
-            print(stru.genurl("/hello_world"))
-
-            # print(map, _url + this_pref + value)
-
-        # print(map, _url, this_pref)
 
         if not this_pref:
             return None
