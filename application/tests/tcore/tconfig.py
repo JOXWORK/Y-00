@@ -44,11 +44,11 @@ class UserCredentials(BaseModel):
 #         return self.root + endpoint_name
 
 
-class StrPath(str):
+class StrU(str):
     route: str | None = None
 
-    def path(self, endpoint: str) -> str:
-        return self.route + endpoint
+    def genurl(self, endpoint_name: str) -> str:
+        return self.route + endpoint_name
 
 
 class TopRoutersModel(FastAPITopRouters):
@@ -124,7 +124,11 @@ class URLMapped(FastAPITopRouters):
                 self.map_prefs(target=value, url=_url, map=map + f".{key}")
                 continue
 
-            print(map, _url + this_pref + value)
+            stru = StrU(value)
+            stru.route = _url + this_pref + value
+            print(stru.genurl("/hello_world"))
+
+            # print(map, _url + this_pref + value)
 
         # print(map, _url, this_pref)
 
