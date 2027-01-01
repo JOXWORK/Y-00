@@ -72,7 +72,7 @@ class MappingRecursionError(RecursionError):
 class URLMapped(FastAPITopRouters):
     host: str = "app"
     port: int = settings.host.port
-    root: str = f"http://app:{port}"
+    base: str = f"http://app:{port}"
 
     exclude: tuple = ("tags", "summary")
 
@@ -84,7 +84,7 @@ class URLMapped(FastAPITopRouters):
 
             self.map_prefs(
                 target=prefs,
-                url=self.root,
+                url=self.base,
                 map=name,
             )
 
