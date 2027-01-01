@@ -127,10 +127,19 @@ class URLMapped(FastAPITopRouters):
             stru = StrU(value)
             stru.route = _url + this_pref + value
 
+            self.map_attr(attrname=key, value=stru, mapp=mapp)
+
         if not this_pref:
             return None
 
         return this_pref
+
+    def map_attr(self, attrname: str, value: StrU, mapp: str) -> None:
+        attr = self
+        for name in mapp.split("."):
+            attr = getattr(attr, name)
+
+        setattr(attr, attrname, value)
 
     def prune_prefs(
         self,
